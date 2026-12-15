@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nộp đề kiểm tra học kỳ - Trường THCS Mai Thị Hồng Hạnh</title>
+  <style>
+    :root {
+      --primary: #1a56db;
+      --primary-hover: #1e40af;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #065f46;
+      --error-bg: #fef2f2;
+      --error-border: #ef4444;
+      --error-text: #991b1b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px 14px;
+    }
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+    }
+    .header {
+      background: linear-gradient(135deg, #1e3a8a, #1a56db);
+      color: #fff;
+      padding: 24px 28px;
+      text-align: center;
+    }
+    .header h1 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    .header .subtitle {
+      font-size: 15px;
+      font-weight: 600;
+      opacity: 0.95;
+    }
+    .header .year-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 3px 12px;
+      background: rgba(255,255,255,0.18);
+      border-radius: 999px;
+      font-size: 13px;
+    }
+    .body { padding: 24px 28px 30px; }
+    .security-banner {
+      background: #eff6ff;
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #1e3a8a;
+      line-height: 1.5;
+      margin-bottom: 22px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .form-group { margin-bottom: 16px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 13.5px;
+      margin-bottom: 6px;
+      color: #1e293b;
+    }
+    label .req { color: #dc2626; margin-left: 2px; }
+    select, input[type="email"], input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    select:focus, input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.15);
+    }
+    select:disabled {
+      background: #f8fafc;
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+    .file-drop {
+      border: 2px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 22px 16px;
+      text-align: center;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .file-drop:hover, .file-drop.dragover {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+    .file-drop input[type="file"] { display: none; }
+    .file-drop .icon { font-size: 28px; margin-bottom: 6px; }
+    .file-drop .main-text { font-weight: 600; font-size: 14px; color: var(--primary); }
+    .file-drop .hint { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+    .file-selected {
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: #e0f2fe;
+      color: #0369a1;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+    }
+    .btn-submit {
+      width: 100%;
+      padding: 13px 20px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.2s;
+    }
+    .btn-submit:hover { background: var(--primary-hover); }
+    .btn-submit:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+    .alert {
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-bottom: 18px;
+      display: none;
+      line-height: 1.5;
+    }
+    .alert.error {
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+    }
+    .receipt {
+      display: none;
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      border-radius: 10px;
+      padding: 22px;
+      color: var(--success-text);
+    }
+    .receipt h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      color: #047857;
+    }
+    .receipt ul {
+      margin: 0 0 18px;
+      padding-left: 18px;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .btn-again {
+      padding: 10px 18px;
+      background: #059669;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-again:hover { background: #047857; }
+    @media (max-width: 560px) {
+      .form-grid { grid-template-columns: 1fr; gap: 0; }
+      .body { padding: 20px 18px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1 id="schoolTitle">TRƯỜNG THCS MAI THỊ HỒNG HẠNH</h1>
+      <div class="subtitle">CỔNG NỘP ĐỀ KIỂM TRA HỌC KỲ</div>
+      <div class="year-badge" id="yearBadge">Năm học: 2026-2027</div>
+    </div>
+
+    <div class="body">
+      <div class="security-banner">
+        • Hỗ trợ tệp Word gốc (<strong>.docx, .doc</strong>) và <strong>PDF</strong> — bảo toàn 100% công thức Toán, bảng biểu, biểu đồ và hình vẽ.<br>
+        • <strong>Bảo mật tuyệt đối:</strong> Đề sau khi gửi được niêm phong trực tiếp vào thư mục riêng của Ban Giám hiệu; giáo viên không thể xem lại tệp đã nộp hoặc đề của giáo viên khác.
+      </div>
+
+      <div id="errorBox" class="alert error"></div>
+
+      <form id="examForm" onsubmit="handleSubmit(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="teamSelect">1. Tổ chuyên môn <span class="req">*</span></label>
+            <select id="teamSelect" required onchange="onTeamChange()">
+              <option value="">-- Chọn tổ chuyên môn --</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="teacherSelect">2. Người nộp (Giáo viên) <span class="req">*</span></label>
+            <select id="teacherSelect" required disabled onchange="onTeacherChange()">
+              <option value="">-- Chọn tổ chuyên môn trước --</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="subjectSelect">3. Môn học <span class="req">*</span></label>
+            <select id="subjectSelect" required>
+              <option value="">-- Chọn môn --</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="semesterSelect">4. Học kỳ <span class="req">*</span></label>
+            <select id="semesterSelect" required>
+              <option value="Học kỳ I">Học kỳ I</option>
+              <option value="Học kỳ II">Học kỳ II</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="yearInput">5. Năm học <span class="req">*</span></label>
+            <input type="text" id="yearInput" value="2026-2027" readonly>
+          </div>
+
+          <div class="form-group">
+            <label for="recipientSelect">6. Người nhận (BGH) <span class="req">*</span></label>
+            <select id="recipientSelect" required>
+              <option value="">-- Chọn người nhận --</option>
+            </select>
+          </div>
+
+          <div class="form-group full">
+            <label for="emailInput">7. Email nhận phiếu xác nhận (nhập Email người nộp)</label>
+            <input type="email" id="emailInput" placeholder="Nhập email của thầy/cô để nhận thư xác nhận đã nộp">
+          </div>
+
+          <div class="form-group full">
+            <label>8. Đính kèm tệp đề kiểm tra (Word hoặc PDF) <span class="req">*</span></label>
+            <div class="file-drop" id="dropZone" onclick="document.getElementById('fileInput').click()">
+              <input type="file" id="fileInput" accept=".doc,.docx,.pdf" onchange="onFileSelected(this.files[0])">
+              <div class="icon">📄</div>
+              <div class="main-text">Bấm để chọn tệp hoặc kéo thả tệp vào đây</div>
+              <div class="hint">Chấp nhận tệp Word (.docx, .doc) và PDF (tối đa 25 MB)</div>
+              <div class="file-selected" id="fileNameDisplay"></div>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">GỬI ĐỀ KIỂM TRA</button>
+      </form>
+
+      <div class="receipt" id="receiptBox">
+        <h2>✓ NỘP ĐỀ KIỂM TRA THÀNH CÔNG</h2>
+        <p style="margin:0 0 10px;font-size:14px;">Đề kiểm tra đã được lưu nguyên bản định dạng và niêm phong an toàn vào thư mục của Ban Giám hiệu:</p>
+        <ul id="receiptDetails"></ul>
+        <button type="button" class="btn-again" onclick="resetForm()">+ Nộp thêm đề khác</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbypUgd5CfAXJBArIN2H8MFUHMksvxZy2t219s0XBWYKf762aba76INsqKT1QTbCzNBw/exec";
+
+    const APP_DATA = {
+      teams: [
+        "Toán - Tin - CN",
+        "Ngữ văn",
+        "Tiếng anh",
+        "KHTN",
+        "Sử - Địa",
+        "GDTC-NT"
+      ],
+      subjects: [
+        "Toán",
+        "Tin học",
+        "Ngữ văn",
+        "Tiếng anh",
+        "KHTN",
+        "Sử - Địa",
+        "GDCD",
+        "Thể dục",
+        "Mĩ thuật",
+        "Nhạc",
+        "Chưa cập nhật/Không áp dụng"
+      ],
+      recipients: [
+        "Nguyễn Thanh Sơn",
+        "Phạm Hải Đoàn"
+      ],
+      teachers: [
+        { name: "Nguyễn Thị Vĩnh An", subject: "Toán", team: "Toán - Tin - CN" },
+        { name: "Cao Ngọc Chiếu", subject: "Toán", team: "Toán - Tin - CN" },
+        { name: "Đặng Thị Bích Tình", subject: "Toán", team: "Toán - Tin - CN" },
+        { name: "Lưu Xuân Diễn", subject: "Toán", team: "Toán - Tin - CN" },
+        { name: "Ngô Tấn Thước", subject: "Toán", team: "Toán - Tin - CN" },
+        { name: "Ngô Thành Vĩnh", subject: "Toán", team: "Toán - Tin - CN" },
+        { name: "Nguyễn Kim Phượng", subject: "Toán", team: "Toán - Tin - CN" },
+        { name: "Nguyễn Thị Ái Nhi", subject: "Toán", team: "Toán - Tin - CN" },
+        { name: "Nguyễn Thị Tú Duy", subject: "Toán", team: "Toán - Tin - CN" },
+        { name: "Trần Ánh Thuận", subject: "Toán", team: "Toán - Tin - CN" },
+        { name: "Trần Thị Mỹ Tuyên", subject: "Toán", team: "Toán - Tin - CN" },
+        { name: "Trần Thị Ngọc Diễm", subject: "Toán", team: "Toán - Tin - CN" },
+        { name: "Trần Phương Loan", subject: "Toán", team: "Toán - Tin - CN" },
+        { name: "Lưu Thị Kim Em", subject: "Toán", team: "Toán - Tin - CN" },
+        { name: "Lâm Trường An", subject: "Tin học", team: "Toán - Tin - CN" },
+        { name: "Nguyễn Ngọc Quý", subject: "", team: "Toán - Tin - CN" },
+
+        { name: "Lê Thị Hồng Nhiệm", subject: "Ngữ văn", team: "Ngữ văn" },
+        { name: "Lê Minh Hà", subject: "Ngữ văn", team: "Ngữ văn" },
+        { name: "Hồ Thị Ý Thân", subject: "Ngữ văn", team: "Ngữ văn" },
+        { name: "Huỳnh Hoàng Sang", subject: "Ngữ văn", team: "Ngữ văn" },
+        { name: "Lê Thị Thu Duyên", subject: "Ngữ văn", team: "Ngữ văn" },
+        { name: "Nguyễn Thị Hằng (B)", subject: "Ngữ văn", team: "Ngữ văn" },
+        { name: "Nguyễn Thị Hằng", subject: "Ngữ văn", team: "Ngữ văn" },
+        { name: "Nguyễn Thị Thu Trang", subject: "Ngữ văn", team: "Ngữ văn" },
+        { name: "Nguyễn Thị Vóc", subject: "Ngữ văn", team: "Ngữ văn" },
+        { name: "Phan Thị Yến", subject: "Ngữ văn", team: "Ngữ văn" },
+        { name: "Phan Văn Thương", subject: "Ngữ văn", team: "Ngữ văn" },
+        { name: "Trần Hồng Nhung", subject: "Ngữ văn", team: "Ngữ văn" },
+        { name: "Trần Thị Hường", subject: "Ngữ văn", team: "Ngữ văn" },
+        { name: "Trần Thị Kim Muội", subject: "Ngữ văn", team: "Ngữ văn" },
+        { name: "Võ Thị Kim Uyên", subject: "Ngữ văn", team: "Ngữ văn" },
+        { name: "Hồng Huyền Trân", subject: "", team: "Ngữ văn" },
+
+        { name: "Trần Thị Ngọc Hồng", subject: "Tiếng anh", team: "Tiếng anh" },
+        { name: "Phạm Thị Bích Loan", subject: "Tiếng anh", team: "Tiếng anh" },
+        { name: "Huỳnh Kim Anh", subject: "Tiếng anh", team: "Tiếng anh" },
+        { name: "Lê Thị Ngọc Trâm", subject: "Tiếng anh", team: "Tiếng anh" },
+        { name: "Nguyễn Hà Bảo Nhung", subject: "Tiếng anh", team: "Tiếng anh" },
+        { name: "Nguyễn Thị Lan", subject: "Tiếng anh", team: "Tiếng anh" },
+        { name: "Nguyễn Thị Mỹ Trinh", subject: "Tiếng anh", team: "Tiếng anh" },
+        { name: "Phạm Thị Xuân", subject: "Tiếng anh", team: "Tiếng anh" },
+        { name: "Trần Thanh Hùng", subject: "Tiếng anh", team: "Tiếng anh" },
+        { name: "Vi Thùy Mỹ Trân", subject: "Tiếng anh", team: "Tiếng anh" },
+
+        { name: "Phan Thái Diễm Trang", subject: "KHTN", team: "KHTN" },
+        { name: "Ngô Thị Kim Thủy", subject: "KHTN", team: "KHTN" },
+        { name: "Đỗ Huy Uyên", subject: "KHTN", team: "KHTN" },
+        { name: "Huỳnh Đỗ Phương Nam", subject: "KHTN", team: "KHTN" },
+        { name: "Lê Thị Diệu", subject: "KHTN", team: "KHTN" },
+        { name: "Nguyễn Thị Lệ Thu", subject: "KHTN", team: "KHTN" },
+        { name: "Nguyễn Thị Xuân Nguyệt", subject: "KHTN", team: "KHTN" },
+        { name: "Trần Đinh Mão", subject: "KHTN", team: "KHTN" },
+        { name: "Trần Thị Tú Trinh", subject: "KHTN", team: "KHTN" },
+        { name: "Võ Thị Phượng", subject: "KHTN", team: "KHTN" },
+        { name: "Nguyễn Bạch Đồng", subject: "", team: "KHTN" },
+
+        { name: "Lê Minh Bằng", subject: "Sử - Địa", team: "Sử - Địa" },
+        { name: "Trương Thị Cẩm Loan", subject: "Sử - Địa", team: "Sử - Địa" },
+        { name: "Nguyễn Hồng Dạ Lý", subject: "Sử - Địa", team: "Sử - Địa" },
+        { name: "Nguyễn Ngọc Duy Hiền", subject: "Sử - Địa", team: "Sử - Địa" },
+        { name: "Nguyễn Thụy Nguyệt Yến", subject: "Sử - Địa", team: "Sử - Địa" },
+        { name: "Nguyễn Võ Hằng Duy", subject: "Sử - Địa", team: "Sử - Địa" },
+        { name: "Phan Thanh Hoàng", subject: "Sử - Địa", team: "Sử - Địa" },
+        { name: "Trương Mỹ An", subject: "Sử - Địa", team: "Sử - Địa" },
+        { name: "Võ Thị Mỹ Liên", subject: "Sử - Địa", team: "Sử - Địa" },
+        { name: "Huỳnh Thị Huyền Trang", subject: "GDCD", team: "Sử - Địa" },
+        { name: "Khưu Việt Chương", subject: "GDCD", team: "Sử - Địa" },
+
+        { name: "Vũ Hoàng Thao", subject: "Thể dục", team: "GDTC-NT" },
+        { name: "Bùi Vũ Lâm", subject: "Mĩ thuật", team: "GDTC-NT" },
+        { name: "Phan Tuấn Khanh", subject: "Nhạc", team: "GDTC-NT" },
+        { name: "Từ Thị Thanh Tuyền", subject: "Nhạc", team: "GDTC-NT" },
+        { name: "Lâm Hoàng Danh", subject: "Thể dục", team: "GDTC-NT" },
+        { name: "Nguyễn Bá Quang", subject: "Thể dục", team: "GDTC-NT" },
+        { name: "Nguyễn Thanh Chúc", subject: "Thể dục", team: "GDTC-NT" },
+        { name: "Lâm Thuý Đông", subject: "Mĩ thuật", team: "GDTC-NT" },
+        { name: "Trịnh Cẩm Lình", subject: "Mĩ thuật", team: "GDTC-NT" }
+      ]
+    };
+
+    let SELECTED_FILE = null;
+
+    document.addEventListener("DOMContentLoaded", function() {
+      const teamSel = document.getElementById("teamSelect");
+      APP_DATA.teams.forEach(t => teamSel.add(new Option(t, t)));
+
+      const subSel = document.getElementById("subjectSelect");
+      APP_DATA.subjects.forEach(s => subSel.add(new Option(s, s)));
+
+      const recSel = document.getElementById("recipientSelect");
+      APP_DATA.recipients.forEach(r => recSel.add(new Option(r, r)));
+
+      const dropZone = document.getElementById("dropZone");
+      dropZone.addEventListener("dragover", function(e) {
+        e.preventDefault();
+        dropZone.classList.add("dragover");
+      });
+      dropZone.addEventListener("dragleave", function() {
+        dropZone.classList.remove("dragover");
+      });
+      dropZone.addEventListener("drop", function(e) {
+        e.preventDefault();
+        dropZone.classList.remove("dragover");
+        if (e.dataTransfer.files && e.dataTransfer.files.length) {
+          onFileSelected(e.dataTransfer.files[0]);
+        }
+      });
+    });
+
+    function onTeamChange() {
+      const team = document.getElementById("teamSelect").value;
+      const teacherSel = document.getElementById("teacherSelect");
+
+      if (!team) {
+        teacherSel.innerHTML = '<option value="">-- Chọn tổ chuyên môn trước --</option>';
+        teacherSel.disabled = true;
+        return;
+      }
+
+      const filtered = APP_DATA.teachers.filter(gv => gv.team === team);
+      teacherSel.innerHTML = '<option value="">-- Chọn họ tên giáo viên --</option>';
+      filtered.forEach(gv => teacherSel.add(new Option(gv.name, gv.name)));
+      teacherSel.disabled = false;
+    }
+
+    function onTeacherChange() {
+      const name = document.getElementById("teacherSelect").value;
+      const gv = APP_DATA.teachers.find(x => x.name === name);
+      if (gv && gv.subject) {
+        const subSel = document.getElementById("subjectSelect");
+        for (let i = 0; i < subSel.options.length; i++) {
+          if (subSel.options[i].value === gv.subject) {
+            subSel.selectedIndex = i;
+            break;
+          }
+        }
+      }
+    }
+
+    function onFileSelected(file) {
+      hideError();
+      if (!file) return;
+
+      const lower = file.name.toLowerCase();
+      if (!lower.endsWith(".doc") && !lower.endsWith(".docx") && !lower.endsWith(".pdf")) {
+        showError("Chỉ hỗ trợ tệp Word (.doc, .docx) hoặc PDF (.pdf).");
+        return;
+      }
+      if (file.size > 25 * 1024 * 1024) {
+        showError("Dung lượng tệp vượt quá 25 MB. Vui lòng nén bớt hình ảnh trong Word rồi thử lại.");
+        return;
+      }
+
+      SELECTED_FILE = file;
+      const display = document.getElementById("fileNameDisplay");
+      const sizeKB = (file.size / 1024).toFixed(1);
+      display.textContent = "Đã chọn: " + file.name + " (" + sizeKB + " KB)";
+      display.style.display = "block";
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      hideError();
+
+      if (!SELECTED_FILE) {
+        showError("Thầy/cô vui lòng đính kèm tệp đề kiểm tra (Word hoặc PDF).");
+        return;
+      }
+
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      btn.textContent = "ĐANG TẢI LÊN VÀ NIÊM PHONG ĐỀ...";
+
+      const reader = new FileReader();
+      reader.onload = async function(evt) {
+        try {
+          const base64Data = evt.target.result.split(",")[1];
+          const payload = {
+            team: document.getElementById("teamSelect").value,
+            name: document.getElementById("teacherSelect").value,
+            subject: document.getElementById("subjectSelect").value,
+            semester: document.getElementById("semesterSelect").value,
+            year: document.getElementById("yearInput").value,
+            recipient: document.getElementById("recipientSelect").value,
+            email: document.getElementById("emailInput").value,
+            fileName: SELECTED_FILE.name,
+            mimeType: SELECTED_FILE.type || "application/octet-stream",
+            base64Data: base64Data
+          };
+
+          const response = await fetch(GAS_WEB_APP_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+
+          const res = await response.json();
+          if (!res || !res.success) {
+            throw new Error((res && res.message) || "Không thể lưu đề kiểm tra. Vui lòng thử lại.");
+          }
+
+          showReceipt(res);
+        } catch (err) {
+          showError(err.message || "Có lỗi xảy ra khi gửi đề. Vui lòng thử lại.");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "GỬI ĐỀ KIỂM TRA";
+        }
+      };
+
+      reader.onerror = function() {
+        btn.disabled = false;
+        btn.textContent = "GỬI ĐỀ KIỂM TRA";
+        showError("Không thể đọc tệp từ máy tính. Vui lòng chọn lại tệp.");
+      };
+
+      reader.readAsDataURL(SELECTED_FILE);
+    }
+
+    function showReceipt(res) {
+      document.getElementById("examForm").style.display = "none";
+      const list = document.getElementById("receiptDetails");
+      list.innerHTML =
+        "<li><strong>Người nộp:</strong> " + escapeHtml(res.name) + " (" + escapeHtml(res.team) + ")</li>" +
+        "<li><strong>Môn / Học kỳ:</strong> " + escapeHtml(res.subject) + " - " + escapeHtml(res.semester) + "</li>" +
+        "<li><strong>Người nhận:</strong> " + escapeHtml(res.recipient) + "</li>" +
+        "<li><strong>Mã tệp đã lưu:</strong> " + escapeHtml(res.fileName) + "</li>" +
+        "<li><strong>Thời gian tiếp nhận:</strong> " + escapeHtml(res.submittedAt) + "</li>";
+      document.getElementById("receiptBox").style.display = "block";
+    }
+
+    function resetForm() {
+      SELECTED_FILE = null;
+      document.getElementById("fileInput").value = "";
+      document.getElementById("fileNameDisplay").style.display = "none";
+      document.getElementById("receiptBox").style.display = "none";
+      document.getElementById("examForm").style.display = "block";
+      hideError();
+    }
+
+    function showError(msg) {
+      const box = document.getElementById("errorBox");
+      box.textContent = msg;
+      box.style.display = "block";
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function hideError() {
+      document.getElementById("errorBox").style.display = "none";
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
