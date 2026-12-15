@@ -22,7 +22,7 @@
     }
     * { box-sizing: border-box; }
     body {
-      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       margin: 0;
@@ -204,9 +204,9 @@
 <body>
   <div class="container">
     <div class="header">
-      <h1 id="schoolTitle">TRƯỜNG THCS MAI THỊ HỒNG HẠNH</h1>
+      <h1>TRƯỜNG THCS MAI THỊ HỒNG HẠNH</h1>
       <div class="subtitle">CỔNG NỘP ĐỀ KIỂM TRA HỌC KỲ</div>
-      <div class="year-badge" id="yearBadge">Năm học: 2026-2027</div>
+      <div class="year-badge">Năm học: 2026-2027</div>
     </div>
 
     <div class="body">
@@ -290,6 +290,7 @@
   </div>
 
   <script>
+    // DÁN ĐÚNG ĐƯỜNG LINK /exec CỦA GOOGLE APPS SCRIPT VÀO DÒNG DƯỚI ĐÂY:
     const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbypUgd5CfAXJBArIN2H8MFUHMksvxZy2t219s0XBWYKf762aba76INsqKT1QTbCzNBw/exec";
 
     const APP_DATA = {
@@ -512,18 +513,29 @@
 
           const response = await fetch(GAS_WEB_APP_URL, {
             method: "POST",
+            redirect: "follow",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify(payload)
           });
 
-          const res = await response.json();
+          const rawText = await response.text();
+          let res;
+          try {
+            res = JSON.parse(rawText);
+          } catch (parseErr) {
+            throw new Error("Máy chủ Google Apps Script chưa cập nhật hàm doPost hoặc chưa bật quyền truy cập 'Bất kỳ ai'.");
+          }
+
           if (!res || !res.success) {
             throw new Error((res && res.message) || "Không thể lưu đề kiểm tra. Vui lòng thử lại.");
           }
 
           showReceipt(res);
         } catch (err) {
-          showError(err.message || "Có lỗi xảy ra khi gửi đề. Vui lòng thử lại.");
+          const msg = (err && err.message === "Failed to fetch")
+            ? "Không kết nối được máy chủ Google Apps Script. Hãy kiểm tra bản triển khai Apps Script đã chọn 'Phiên bản mới' và đặt quyền 'Bất kỳ ai' chưa."
+            : (err.message || "Có lỗi xảy ra khi gửi đề. Vui lòng thử lại.");
+          showError(msg);
         } finally {
           btn.disabled = false;
           btn.textContent = "GỬI ĐỀ KIỂM TRA";
